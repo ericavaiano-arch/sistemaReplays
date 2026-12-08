@@ -1,10 +1,24 @@
 import argparse
+import os
 import sys
 import time
 
-from buffer import FrameBuffer
-from recorder import save_clip
-from uploader import upload
+# Quando empacotado com PyInstaller, garante que o .env seja lido
+# da mesma pasta do .exe, não do diretório temporário de extração.
+if getattr(sys, "frozen", False):
+    _base_dir = os.path.dirname(sys.executable)
+    _env_file = os.path.join(_base_dir, ".env")
+    os.environ.setdefault("DOTENV_PATH", _env_file)
+
+from setup_wizard import needs_setup, run_wizard  # noqa: E402
+
+if needs_setup():
+    run_wizard()
+
+# Importa após possível criação do .env pelo wizard
+from buffer import FrameBuffer      # noqa: E402
+from recorder import save_clip      # noqa: E402
+from uploader import upload         # noqa: E402
 
 
 def parse_args():

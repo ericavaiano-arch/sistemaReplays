@@ -1,7 +1,8 @@
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
+_dotenv_path = os.environ.get("DOTENV_PATH")
+load_dotenv(dotenv_path=_dotenv_path)
 
 
 def _int(key: str, default: int) -> int:

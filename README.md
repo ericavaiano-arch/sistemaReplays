@@ -2,7 +2,19 @@
 
 Captura contínua dos últimos 30 segundos via Iriun Webcam. Pressione ENTER para salvar o clip e fazer upload automático para o Cloudflare R2.
 
-## Pré-requisitos
+## Download (Windows — sem instalar Python)
+
+1. Acesse a página de [**Releases**](../../releases/latest)
+2. Baixe `SoccerReplay-vX.X.X-windows-x64.zip`
+3. Extraia em qualquer pasta (ex: `C:\SoccerReplay\`)
+4. Execute `SoccerReplay.exe`
+5. Na primeira execução, um assistente pedirá suas credenciais do Cloudflare R2
+
+> O `.exe` já inclui Python, OpenCV e todas as dependências — nada mais precisa ser instalado.
+
+---
+
+## Pré-requisitos (modo desenvolvimento)
 
 - Python 3.10+
 - [Iriun Webcam](https://iriun.com/) instalado no computador e no celular (ambos na mesma rede Wi-Fi)
@@ -70,16 +82,30 @@ python main.py --dry-run --output-dir ./output
 
 Pressione **Ctrl+C** para encerrar.
 
+## Publicar uma nova versão (GitHub Release)
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+O GitHub Actions compila automaticamente o `.exe` e publica na aba **Releases**.
+
 ## Estrutura
 
 ```
 soccer-replay/
-├── main.py        # loop principal
-├── buffer.py      # buffer circular de frames em RAM
-├── recorder.py    # gera o arquivo .mp4
-├── uploader.py    # upload para Cloudflare R2
-├── config.py      # carrega variáveis do .env
-├── .env           # credenciais (não commitar)
-├── .env.example   # modelo
+├── main.py              # loop principal
+├── buffer.py            # buffer circular de frames em RAM
+├── recorder.py          # gera o arquivo .mp4
+├── uploader.py          # upload para Cloudflare R2
+├── config.py            # carrega variáveis do .env
+├── setup_wizard.py      # wizard de configuração (primeiro uso)
+├── soccer_replay.spec   # configuração do PyInstaller
+├── .github/
+│   └── workflows/
+│       └── build-release.yml  # CI/CD: build + Release automático
+├── .env                 # credenciais (não commitar)
+├── .env.example         # modelo
 └── requirements.txt
 ```
